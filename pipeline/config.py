@@ -42,8 +42,8 @@ def dir_camada(base: Path, ref: str) -> Path:
 
 # ---------------------------------------------------------------- fontes
 CKAN_INSS = "https://dadosabertos.inss.gov.br/api/3/action/package_show"
-PKG_INSS_EMITIDOS = "beneficios-emitidos-plano-de-dados-abertos-jun-2023-a-jun-2025"
-PKG_INSS_AGREGADO = "dados-agregados-da-folha-de-pagamento-beneficios-emitidos-plano-de-dados-abertos-jun-2023-a-jun-2027"
+PKG_INSS_EMITIDOS = "beneficios-emitidos-plano-de-dados-abertos-jun-2023-a-dez-2027"
+PKG_INSS_AGREGADO = "dados-agregados-da-folha-de-pagamento-beneficios-emitidos-plano-de-dados-abertos-jun-2023-a-dez-2027"
 
 URL_BOLSA_FAMILIA = "https://portaldatransparencia.gov.br/download-de-dados/novo-bolsa-familia/{ref}"
 URL_IBGE_MUNICIPIOS = "https://servicodados.ibge.gov.br/api/v1/localidades/municipios"

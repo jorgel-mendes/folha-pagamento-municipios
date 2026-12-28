@@ -146,3 +146,7 @@ Estão marcadas no código e detalhadas em [briefing-nota-tecnica.md](../briefin
 | CadÚnico | < 1 MB | — |
 
 Reserve ~45 GB livres para rodar com a RAIS completa. Sem ela (`--sem-rais`), ~1 GB.
+
+## Recriando os brutos apagados
+
+Veja [RECRIAR_DADOS.md](../RECRIAR_DADOS.md).

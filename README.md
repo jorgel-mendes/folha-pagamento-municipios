@@ -1,5 +1,53 @@
 # Folha de Pagamento dos Municípios
 
+**Where does the registered income of each Brazilian municipality come from?**
+
+**[Live site](https://jorgel-mendes.github.io/folha-pagamento-municipios/) · [Dashboard](https://jorgel-mendes.github.io/folha-pagamento-municipios/painel.html)** (in Portuguese)
+
+## In English
+
+**The problem.** When a rule changes (in social security, in Bolsa Família, or in a city hall's
+payroll limit), the effect is not the same everywhere. Public data on where income comes from is
+spread across sources with different formats and units.
+
+**What the dashboard shows.** For each of Brazil's 5,570 municipalities, registered monthly income
+(December 2025) in four lines, in Brazilian reais and in counts:
+
+1. private-sector wages (RAIS, the federal registry of formal employment);
+2. public-administration payroll (RAIS);
+3. social security and assistance benefits issued by INSS, the national social security institute;
+4. Bolsa Família, the federal cash transfer program.
+
+Only income that appears in these records is counted.
+
+**One main result.** In **88.9% of municipalities with fewer than 5,000 inhabitants** (1,142 of
+1,285), INSS benefits plus Bolsa Família move more money than the entire private-sector wage bill.
+
+[![Dashboard showing the four income lines for Salvador (BA), December 2025](docs/painel.png)](https://jorgel-mendes.github.io/folha-pagamento-municipios/painel.html)
+
+## How I used AI
+
+I already knew these datasets and the domain well, and I had the shape of the project in my head.
+I was the one who asked the AI to use RAIS, INSS, Portal da Transparência and CadÚnico, and I already
+knew about the DATASUS population denominator. I used Claude to build the idea and the project,
+guiding it step by step.
+
+**How the numbers are checked.** The last pipeline step ([`03_gold.py`](pipeline/03_gold.py)) writes
+a [validation report](dados/gold/202512/validacao.md):
+
+- INSS benefits (allocated to a municipality or not) are compared with the official national
+  aggregate: the difference is +0.01%. 1.10% of benefits could not be allocated to a municipality.
+- Missing municipalities are counted per source: two have no INSS data, and the other sources
+  have none missing.
+- No municipality has income shares that fail to add up to 100% (within 0.1 point).
+
+Money is added across the four lines; people are not, because RAIS counts jobs, INSS counts
+benefits and Bolsa Família counts families.
+
+---
+
+## Em português
+
 De onde vem a renda registrada da população de cada cidade brasileira.
 
 Página única que mostra, para cada um dos 5.570 municípios, a composição da renda registrada em
@@ -33,7 +81,8 @@ Inscrição no **2º Concurso de Reúso de Dados Abertos da CGU** (Edital CGU n�
 | Tamanho médio de família | CadÚnico via SAGI/MDS | — | município |
 | Denominador populacional | DATASUS POPSVS (idade ano a ano) | pessoa | município |
 
-Mês de referência: **dezembro/2025**.
+Mês de referência: **dezembro/2025**. Na folha pública, o vínculo sem remuneração de dezembro entra
+com a remuneração média do ano.
 
 ## A regra que atravessa o projeto
 
@@ -60,23 +109,23 @@ O vocabulário é "exposição", nunca "dependência" nem "vulnerabilidade".
 
 | Fonte | Cobertura | Total |
 |---|---|---|
-| RAIS 2025 | 5.571 municípios | 59.967.880 vínculos ativos · R$ 228,2 bi |
+| RAIS 2025 | 5.571 municípios | 59.967.880 vínculos ativos · R$ 232,7 bi |
 | INSS | 5.569 municípios | 41.184.257 benefícios · R$ 74,2 bi |
 | Bolsa Família | 5.571 municípios | 18.475.656 famílias · R$ 12,5 bi |
 | CadÚnico | 5.571 municípios | 49,2 M pessoas em famílias do BF |
 | População | 5.571 municípios | 213.421.037 habitantes |
 
-**Massa registrada: R$ 310,4 bilhões por mês.** Desvio contra o agregado oficial do INSS:
+**Massa registrada: R$ 318,7 bilhões por mês.** Desvio contra o agregado oficial do INSS:
 **+0,0100%**. De-para de município resolvido em 100% nas duas fontes que usam código próprio.
 
 ### Composição nacional
 
 | Fonte | R$ bi/mês | Participação |
 |---|---|---|
-| Salário privado | 157,9 | 50,9% |
-| Previdência (INSS/BPC) | 73,5 | 23,7% |
-| Folha pública | 66,5 | 21,4% |
-| Bolsa Família | 12,5 | 4,0% |
+| Salário privado | 157,9 | 49,5% |
+| Folha pública | 74,8 | 23,5% |
+| Previdência (INSS/BPC) | 73,5 | 23,0% |
+| Bolsa Família | 12,5 | 3,9% |
 
 ### O achado que sustenta a entrega
 
@@ -84,7 +133,7 @@ Em **88,9% dos municípios com menos de 5.000 habitantes**, INSS e Bolsa Famíli
 movimentam mais dinheiro que toda a massa salarial privada. Em municípios de 5 a 20 mil, 78,7%.
 
 E a simetria não é artifício: a folha da prefeitura é a **maior fonte isolada** de renda em
-21,3% dos municípios do Norte.
+26,9% dos municípios do Norte.
 
 ## Rodando
 

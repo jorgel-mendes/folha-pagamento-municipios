@@ -25,6 +25,11 @@ Only income that appears in these records is counted.
 
 [![Dashboard showing the four income lines for Salvador (BA), December 2025](docs/painel.png)](https://jorgel-mendes.github.io/folha-pagamento-municipios/painel.html)
 
+## Team
+
+A team of two: I (Jorge Mendes) did data engineering, the pipeline and the visualization; my
+brother, Leonardo Mendes, an economist, did the methodology and the technical note.
+
 ## How I used AI
 
 I already knew these datasets and the domain well, and I had the shape of the project in my head.
@@ -146,7 +151,7 @@ Detalhes, parâmetros e custo de disco em [pipeline/README.md](pipeline/README.m
 ## Equipe
 
 Jorge — engenharia de dados, pipeline e visualização.
-Irmão — economia, metodologia e nota técnica.
+Leonardo Mendes — economia, metodologia e nota técnica.
 
 ## Licença
 
